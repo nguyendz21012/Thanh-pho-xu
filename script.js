@@ -4419,7 +4419,7 @@ MODELS[79]=function(m){
   var r,c,k,an,rd,n=0,nc,cx,cy,sz,GC=[["#4a9a38","#68bb48"],["#55a642","#78c952"],["#46933a","#62b445"]];
   // cỏ um tùm: mảng cỏ cao thấp khác nhau (màu gần màu nền, không có chấm tối/sáng lạc tông), cao tới ~3 để che gốc cây
   function gcl(x,y,sd){
-    var g=GC[Math.floor(rh(sd)*3)],w=1.3+rh(sd+1)*1.3,h=1.4+rh(sd+2)*1.8;
+    var g=GC[Math.floor(rh(sd)*3)],w=2+rh(sd+1)*1.8,h=1.2+rh(sd+2)*1.6;
     cub(m,{x:x-w/2,y:y-w/2,z:1,w:w,d:w,h:h,c:g[0],tc:g[1],sway:1});
     if(rh(sd+3)<.6)cub(m,{x:x-w*.2+.5,y:y-w*.2-.4,z:1+h,w:w*.55,d:w*.55,h:.7+rh(sd+4),c:g[1],tc:g[1],sway:2});
   }
@@ -4432,14 +4432,15 @@ MODELS[79]=function(m){
       cx=(r%2?14:9.5)+c*9+(rh(n*7+1)-.5)*3;
       cy=9.5+r*9+(rh(n*7+2)-.5)*3;
       sz=7.5+rh(n*7+3)*3;
-      for(k=0;k<6;k++){ // cỏ mọc quanh gốc cây
+      for(k=0;k<4;k++){ // cỏ mọc quanh gốc cây
         an=rh(n*19+k*3+1)*6.283;rd=1.2+rh(n*19+k*3+2)*sz*.5;
         gcl(cx+Math.cos(an)*rd,cy+Math.sin(an)*rd,n*101+k*13);
       }
       ftree(m,cx-sz/2,cy-sz/2,6+rh(n*7+4)*6,sz,1);
     }
   }
-  for(k=0;k<45;k++)gcl(3+rh(k*7+900)*58,3+rh(k*7+901)*58,k*53+7000); // cỏ lấp khoảng trống giữa các cây
+  var gi,gj,gk=0; // cỏ phủ kín cả ô đất (kể cả viền ngoài -5..69): lưới 16x16 lệch ngẫu nhiên, mảng rộng nên chồng lên nhau thành thảm cỏ
+  for(gi=0;gi<16;gi++)for(gj=0;gj<16;gj++){gk++;gcl(-4.5+gi*4.7+(rh(gk*5+1)-.5)*3,-4.5+gj*4.7+(rh(gk*5+2)-.5)*3,gk*61+7000)}
 };
 // Dãy nhà phố xanh: 8 căn liền kề, tầng trệt kính + cột đá, 3 tầng lùi dần phủ cây leo
 MODELS[78]=function(m){
