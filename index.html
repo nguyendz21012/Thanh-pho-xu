@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thành Phố Xu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="splash-on">
+<!-- Màn hình loading: CSS viết ngay tại đây để hiện được trước khi tải xong các tệp khác -->
+<style>
+#loading{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
+  background:linear-gradient(#66B2E6,#4FBDDB);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .4s}
+#loading.out{opacity:0;pointer-events:none}
+#loading .ico{font-size:72px;line-height:1;animation:ld-bob 1.2s ease-in-out infinite alternate}
+#loading b{font-size:32px;text-shadow:0 3px 10px rgba(0,0,0,.3)}
+#loading .bar{width:min(280px,70vw);height:10px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+#loading .bar i{display:block;height:100%;width:5%;border-radius:99px;background:#F59E0B;transition:width .25s}
+@keyframes ld-bob{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#loading,#loading .bar i{transition:none}#loading .ico{animation:none}}
+/* hình chữ nhật bo cong của nút Chơi: đặt ngay trong trang để luôn đúng dù style.css bị cache cũ */
+#playBtn.splash-play{width:auto!important;min-width:clamp(140px,22vmin,200px);height:clamp(84px,13vmin,116px)!important;padding:0 clamp(26px,4.2vmin,46px)!important;gap:clamp(10px,1.8vmin,18px);border-radius:30px!important;display:flex!important;align-items:center;justify-content:center;font-size:0!important}
+#playBtn.splash-play svg{height:52%;width:auto;aspect-ratio:1;margin-left:0;flex:none}
+</style>
+<div id="loading" role="status">
+  <div class="ico" aria-hidden="true">🏙️</div>
+  <b>Thành Phố Xu</b>
+  <div class="bar" aria-hidden="true"><i id="ldBar"></i></div>
+  <div id="ldText">Đang tải…</div>
+</div>
+<div class="app">
+  <header>
+    <div class="brand">
+    <h1 id="title">🏙️ Thành Phố Xu</h1>
+    <button class="lvl" id="lvlBadge" type="button" aria-label="Cấp độ thành phố"><span id="lvlIcon" aria-hidden="true">🏡</span> <b id="lvlNum">Cấp 1</b> <span id="lvlName">Làng nhỏ</span><i class="lvl-bar" aria-hidden="true"><i id="lvlBar"></i></i></button>
+    <button class="city-toggle" id="cityToggle" type="button" aria-expanded="false" aria-controls="city">📊 Chỉ số <span id="cityArrow" aria-hidden="true">▾</span></button>
+    <div class="city" id="city" aria-label="Chỉ số thành phố" hidden>
+      <button class="idx" id="s-pop" type="button"><span>👥 Dân cư</span><b id="v-pop">0</b></button>
+      <button class="idx" id="s-edu" type="button"><span>🎓 Giáo dục</span><b id="v-edu">—</b><i><i id="m-edu"></i></i></button>
+      <button class="idx" id="s-safe" type="button"><span>🛡️ An ninh</span><b id="v-safe">—</b><i><i id="m-safe"></i></i></button>
+      <button class="idx" id="s-job" type="button"><span>💼 Việc làm</span><b id="v-job">—</b><i><i id="m-job"></i></i></button>
+      <button class="idx" id="s-water" type="button"><span>💧 Nước</span><b id="v-water">—</b><i><i id="m-water"></i></i></button>
+      <button class="idx" id="s-power" type="button"><span>⚡ Điện</span><b id="v-power">—</b><i><i id="m-power"></i></i></button>
+      <button class="idx" id="s-drain" type="button"><span>🌊 Thoát nước</span><b id="v-drain">—</b><i><i id="m-drain"></i></i></button>
+      <button class="idx" id="s-waste" type="button"><span>🗑️ Rác thải</span><b id="v-waste">—</b><i><i id="m-waste"></i></i></button>
+      <button class="idx" id="s-health" type="button"><span>🏥 Sức khỏe</span><b id="v-health">—</b><i><i id="m-health"></i></i></button>
+      <button class="idx" id="s-happy" type="button"><span>😊 Vui vẻ</span><b id="v-happy">—</b><i><i id="m-happy"></i></i></button>
+    </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Tiền</small><b id="coins">0</b> xu</div>
+      <div class="stat"><small>Thu nhập</small><b id="income">0</b> xu/giây<small class="cut" id="cut"></small><small class="cut" id="mood"></small><small class="cut" id="pol"></small><small class="cut" id="flood"></small><small class="cut" id="joy"></small></div>
+    </div>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-label="Bản đồ thành phố 3D"></canvas>
+      <div class="ctl">
+        <div class="daytag" id="dayTag" role="status" title="Giờ trong game">☀️ 09:00</div>
+        <!-- TẠM THỜI: chỉnh giờ để kiểm tra ngày/đêm (bấm vào nhãn giờ để ẩn/hiện; xóa khối này khi xong) -->
+        <div class="daytest" id="dayTest">
+          <input type="range" id="dayHour" min="0" max="24" step="0.05" value="9" aria-label="Giờ trong game">
+          <div class="dt-btns"><button type="button" data-h="6">🌄 6h</button><button type="button" data-h="12">☀️ 12h</button><button type="button" data-h="18">🌇 18h</button><button type="button" data-h="23">🌙 23h</button></div>
+          <label><input type="checkbox" id="dayPause"> Dừng thời gian</label>
+        </div>
+        <button class="cbtn" id="zin" title="Phóng to" aria-label="Phóng to">＋</button>
+        <button class="cbtn" id="zout" title="Thu nhỏ" aria-label="Thu nhỏ">－</button>
+        <button class="cbtn" id="home" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn">⌂</button>
+        <div class="setwrap">
+          <button class="cbtn" id="setBtn" type="button" title="Cài đặt" aria-label="Cài đặt" aria-haspopup="true" aria-expanded="false" aria-controls="setPanel">⚙️</button>
+          <div class="setpanel" id="setPanel" role="group" aria-label="Cài đặt" hidden>
+            <button class="cbtn fx" id="fxBtn" type="button" title="Bật/tắt shader" aria-label="Bật/tắt shader" aria-pressed="true"><span class="si" aria-hidden="true">✨</span><span id="fxTxt">Shader: Bật</span></button>
+            <button class="cbtn" id="rainBtn" type="button" title="Bật/tắt mưa" aria-label="Bật/tắt mưa" aria-pressed="false"><span class="si" aria-hidden="true">🌧️</span><span>Mưa</span></button>
+            <button class="cbtn fpsb" id="fpsBtn" type="button" title="Hiện/ẩn FPS" aria-label="Hiện/ẩn FPS" aria-pressed="false"><span class="si" aria-hidden="true">📈</span><span>Hiện FPS</span></button>
+            <button class="cbtn" id="musicBtn" type="button" title="Bật/tắt nhạc nền" aria-label="Bật/tắt nhạc nền" aria-pressed="true"><span class="si" aria-hidden="true">🎵</span><span>Nhạc nền</span></button>
+            <div class="fpscap"><label for="fpsCap" id="fpsCapTxt">Giới hạn FPS: không giới hạn</label><input type="range" id="fpsCap" min="10" max="150" step="1" value="150" aria-label="Giới hạn FPS"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fpstag" id="fpsTag" role="status" aria-live="off" hidden>FPS 0</div>
+      <div class="tip">Kéo chuột trái để di chuyển (lên/xuống/trái/phải) · Lăn chuột để phóng to</div>
+    </div>
+    <div class="dock">
+      <button class="build-toggle" id="buildToggle" type="button" title="Xây dựng" aria-label="Xây dựng" aria-expanded="false" aria-controls="panel">🔨</button>
+      <button class="build-toggle ach-toggle" id="achBtn" type="button" title="Thành tựu" aria-label="Thành tựu" aria-haspopup="dialog">🏆</button>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="panel" id="panel" hidden>
+      <h2>Xây dựng</h2>
+      <p class="hint" id="hint"></p>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="shop" id="shop"></div>
+      <div class="row">
+        <button class="btn" id="sell" hidden>Bán lại</button>
+        <button class="btn" id="menuBtn">Về menu</button>
+        <button class="btn danger" id="reset">Chơi lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="start" hidden>
+  <div class="dialog" role="dialog" aria-labelledby="startTitle">
+    <h2 id="startTitle">🏙️ Thành phố của bạn</h2>
+    <div class="saves" id="saves" hidden>
+      <h3>Tiếp tục chơi</h3>
+      <div class="save-list" id="saveList"></div>
+      <div class="or">hoặc</div>
+    </div>
+    <h3>Tạo thành phố mới</h3>
+    <input id="cityName" type="text" maxlength="24" placeholder="Ví dụ: Chim Xoài" autocomplete="off" aria-label="Tên thành phố">
+    <div class="modes" role="radiogroup" aria-label="Chế độ chơi">
+      <button class="mode on" type="button" role="radio" aria-checked="true" data-mode="normal"><b>🏗️ Thường</b><small>Kiếm xu và xây dần thành phố</small></button>
+      <button class="mode" type="button" role="radio" aria-checked="false" data-mode="sandbox"><b>🧪 Tự do</b><small>Tự bố trí đường, ô đất và đảo</small></button>
+    </div>
+    <div class="err" id="nameErr"></div>
+    <button class="btn main-btn" id="startBtn" type="button">Tạo thành phố</button>
+    <button class="btn back-btn" id="backBtn" type="button">‹ Quay lại menu</button>
+  </div>
+</div>
+<div class="overlay" id="ach" hidden>
+  <div class="dialog ach-dialog" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+    <div class="ach-head">
+      <div><h2 id="achTitle">🏆 Thành tựu</h2><p id="achSum"></p></div>
+      <button class="btn ach-close" id="achClose" type="button" aria-label="Đóng">✕</button>
+    </div>
+    <div class="ach-list" id="achList"></div>
+  </div>
+</div>
+<div class="overlay splash" id="splash" role="dialog" aria-labelledby="splashTitle">
+  <div class="sp-sky" aria-hidden="true">
+    <i class="sp-cloud c1"></i><i class="sp-cloud c2"></i><i class="sp-cloud c3"></i>
+    <i class="sp-coin k1"></i><i class="sp-coin k2"></i><i class="sp-coin k3"></i><i class="sp-coin k4"></i><i class="sp-coin k5"></i><i class="sp-coin k6"></i>
+  </div>
+  <svg class="sp-city" id="spCity" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="splash-box">
+    <div class="splash-icon" aria-hidden="true">🏙️</div>
+    <h1 id="splashTitle"><img class="splash-logo" src="logo-thanh-pho-xu.png" alt="Thành Phố Xu" width="1306" height="204"></h1>
+    <p id="splashSub">Xây dựng thành phố của riêng bạn</p>
+    <button class="btn main-btn splash-play" id="playBtn" type="button" aria-label="Chơi" title="Chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg><span class="play-txt" aria-hidden="true">PLAY</span></button>
+    <ul class="sp-tags">
+      <li>🏗️ Xây công trình</li>
+      <li>💰 Kiếm xu</li>
+      <li>🧪 Chế độ tự do</li>
+    </ul>
+  </div>
+</div>
+<script>
+// Dãy nhà ở chân màn hình chờ: hai lớp xa/gần, cửa sổ và một số ô nhấp nháy; màu đổi theo ngày/đêm qua biến CSS --sp-f/--sp-n/--sp-w (script.js cập nhật)
+(function(){
+  var svg=document.getElementById("spCity"),n=7,out="";
+  function r(){n=(n*16807)%2147483647;return n/2147483647} // ngẫu nhiên cố định: lần nào mở cũng giống nhau
+  function rect(x,y,w,h,cls,extra){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+cls+'"'+(extra||"")+'/>'}
+  [["f",50,102,false],["n",26,74,true]].forEach(function(L){
+    for(var x=-10;x<1200;){
+      var w=36+Math.floor(r()*46),h=L[1]+Math.floor(r()*(L[2]-L[1])),y=220-h;
+      rect(x,y,w,h,L[0]);
+      if(r()>.6)rect(x+w/2-2,y-16,4,16,L[0]);
+      if(L[3])for(var wy=y+10;wy<208;wy+=17)for(var wx=x+8;wx<x+w-10;wx+=14)
+        if(r()>.55){var tw=r()>.85;rect(wx,wy,6,8,tw?"w tw":"w",tw?' style="animation-delay:-'+(r()*4).toFixed(1)+'s"':"")}
+      x+=w+2+Math.floor(r()*8);
+    }
+  });
+  svg.innerHTML=out;
+})();
+</script>
+<script>
+// Menu cài đặt: gom Shader / Mưa / FPS / Nhạc vào một nút ⚙️; bấm ra ngoài hoặc Esc để đóng
+(function(){
+  var b=document.getElementById("setBtn"),p=document.getElementById("setPanel");
+  function set(o){p.hidden=!o;b.classList.toggle("on",o);b.setAttribute("aria-expanded",o)}
+  b.addEventListener("click",function(e){e.stopPropagation();set(p.hidden)});
+  document.addEventListener("pointerdown",function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)set(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){set(false);b.focus()}});
+})();
+</script>
+<audio id="bgm" src="nhac-nen.mp3" loop preload="none"></audio>
+<script>
+// Nạp lần lượt các tệp của game (giữ đúng thứ tự) và cập nhật thanh loading
+(function(){
+  var files=["cong-trinh-3D/landmark81.js","cong-trinh-3D/one-world-trade-center.js","cong-trinh-3D/union-square-tower.js","cong-trinh-3D/shanghai-wfc.js","cong-trinh-3D/burj-khalifa.js","script.js","sandbox.js"],
+      box=document.getElementById("loading"),bar=document.getElementById("ldBar"),text=document.getElementById("ldText"),
+      i=0,t0=Date.now(),failed=false;
+  function nextFrame(f){requestAnimationFrame(function(){setTimeout(f,0)})} // chờ trình duyệt vẽ xong rồi mới chạy tiếp
+  function done(){
+    if(failed){text.textContent="Không tải được game. Hãy tải lại trang.";return}
+    bar.style.width="100%";
+    setTimeout(function(){box.classList.add("out");setTimeout(function(){box.remove()},450)},Math.max(250,700-(Date.now()-t0)));
+  }
+  function load(){
+    if(i===files.length){nextFrame(function(){nextFrame(done)});return}
+    var s=document.createElement("script"),name=files[i];
+    if(name==="script.js")text.textContent="Đang dựng thành phố…";
+    s.src=name;
+    s.onload=s.onerror=function(e){
+      if(e.type==="error"&&(name==="script.js"||name==="sandbox.js"))failed=true;
+      i++;bar.style.width=Math.round(5+90*i/files.length)+"%";
+      nextFrame(load);
+    };
+    document.body.appendChild(s);
+  }
+  nextFrame(load);
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("buildToggle"),panel=document.getElementById("panel"),root=document.documentElement;
+  function lift(){root.style.setProperty("--lift",panel.hidden?"0px":panel.offsetHeight+"px")}
+  btn.addEventListener("click",function(){
+    var open=panel.hidden;
+    panel.hidden=!open;
+    btn.classList.toggle("on",open);
+    btn.setAttribute("aria-expanded",open);
+    lift();
+  });
+  if(window.ResizeObserver)new ResizeObserver(lift).observe(panel);
+  window.addEventListener("resize",lift);
+})();
+</script>
+<script>
+// Nhạc nền: chỉ bắt đầu khi rời màn hình chờ (bấm Chơi / vào chế độ Tự do), không phát ở màn hình chờ.
+(function(){
+  var a=document.getElementById("bgm"),b=document.getElementById("musicBtn"),on=true,started=false;
+  try{on=localStorage.getItem("bgm-off")!=="1"}catch(e){}
+  a.volume=.35;
+  function ui(){b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on)}
+  function tryPlay(){
+    if(!on)return;
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){ // trình duyệt chặn tự phát: phát ngay ở lần chạm/bấm phím đầu tiên
+      var f=function(){document.removeEventListener("pointerdown",f);document.removeEventListener("keydown",f);if(started&&on)a.play().catch(function(){})};
+      document.addEventListener("pointerdown",f);document.addEventListener("keydown",f);
+    });
+  }
+  // Mỗi lần vào thành phố: bắt đầu phát từ một vị trí ngẫu nhiên trong bài (chừa ~20 giây cuối để không hết bài ngay), rồi lặp lại bình thường
+  function seekRandom(){
+    var d=a.duration;
+    if(d&&isFinite(d)&&d>40){try{a.currentTime=Math.random()*(d-20)}catch(e){}}
+  }
+  function start(){
+    if(started)return;started=true;
+    if(!on)return;
+    if(a.readyState>=1){seekRandom();tryPlay();return}
+    a.addEventListener("loadedmetadata",function(){seekRandom();tryPlay()},{once:true});
+    a.addEventListener("error",tryPlay,{once:true});
+    a.preload="metadata";a.load();
+  }
+  b.addEventListener("click",function(){on=!on;try{localStorage.setItem("bgm-off",on?"0":"1")}catch(e){}ui();if(on)tryPlay();else a.pause()});
+  ui();
+  if(!document.body.classList.contains("splash-on"))start();
+  else new MutationObserver(function(_,o){if(!document.body.classList.contains("splash-on")){o.disconnect();start()}}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+</body>
+</html>

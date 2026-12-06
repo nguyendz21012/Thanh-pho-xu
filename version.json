@@ -1,0 +1,60 @@
+{
+ "version": "20261206-184345",
+ "files": [
+  {
+   "path": "cong-trinh-3D/burj-khalifa.js",
+   "sha256": "c5b3b9440036a2ed835c03cfaebb70a2478b663250ebe53a967966730db639ae",
+   "size": 99837
+  },
+  {
+   "path": "cong-trinh-3D/landmark81.js",
+   "sha256": "02aa203bc8f14a68020bcb4648463be725186ba4590f7f98239acf98ab18d5f0",
+   "size": 732262
+  },
+  {
+   "path": "cong-trinh-3D/one-world-trade-center.js",
+   "sha256": "ab9e2af64f78384254c92d991fa894af2d3f7f26b6823281679f22facdb63938",
+   "size": 516633
+  },
+  {
+   "path": "cong-trinh-3D/shanghai-wfc.js",
+   "sha256": "0cfd03f1850ed2f6161047aeab802254d93f27090b0d2a11d95aed3df380c62a",
+   "size": 98224
+  },
+  {
+   "path": "cong-trinh-3D/union-square-tower.js",
+   "sha256": "7ded00658f52d6957d8e8f9b84d3be81a735b2c6486eae7b085fa2ac0ed996e2",
+   "size": 473022
+  },
+  {
+   "path": "index.html",
+   "sha256": "a4859dfd7f22d2b27b9faa78936dab01be630af4fce452696f27612f597e4493",
+   "size": 16755
+  },
+  {
+   "path": "logo-thanh-pho-xu.png",
+   "sha256": "9c1fa1359ca666e56d9585e2403ad695c2aa133af9d9fbff5b47978c74bccbd6",
+   "size": 36089
+  },
+  {
+   "path": "nhac-nen.mp3",
+   "sha256": "1270053ad5f53d8c1c8302a48390ceaaec29d7329fb1384b2214a92236cbc0da",
+   "size": 25468337
+  },
+  {
+   "path": "sandbox.js",
+   "sha256": "1175fb81e5a769ec0f6681d0317f040280531d10093883358d7e2b66c9e0db57",
+   "size": 52116
+  },
+  {
+   "path": "script.js",
+   "sha256": "7f29a0879394d8e72b0b6c2c198074eb241e9b920669a40402d45cfc5bc8f272",
+   "size": 339831
+  },
+  {
+   "path": "style.css",
+   "sha256": "54949d9c95457128e94b2055eb95b884c46be3dbaaad5ad30979af1083a2b222",
+   "size": 33143
+  }
+ ]
+}
