@@ -4414,10 +4414,22 @@ MODELS[77]=function(m){
   vTr(m,34,8,8,5);vTr(m,52,8,7,5);vTr(m,34,54,8,5);vTr(m,54,54,7,5);vTr(m,8,8,7,5);
 };
 
-// Rừng cây: 1 ô, nền đất cỏ phủ kín bởi 6 hàng cây xếp so le, kích thước và độ cao lệch nhau (không có nhà, không lối đi)
+// Rừng cây: 1 ô, nền đất cỏ phủ kín bởi 6 hàng cây xếp so le, kích thước và độ cao lệch nhau (không có nhà, không lối đi), nền là bãi cỏ um tùm
 MODELS[79]=function(m){
   var r,c,n=0,nc,cx,cy,sz;
   cub(m,{x:0,y:0,z:0,w:64,d:64,h:1,c:"#3b6f31",tc:"#4a8a3c"});
+  // bãi cỏ um tùm dưới tán rừng: vài mảng cỏ dày đậm nhạt khác nhau + bụi cỏ rải kín nền (vẽ trước, cây mọc đè lên)
+  var gi,gj,gx,gy,gs=0,PT=[["#3f8f2f","#5fb248"],["#4fa23a","#74c24d"],["#2f7a2a","#4fae3f"]];
+  for(gi=0;gi<7;gi++){
+    cub(m,{x:2+rh(gi*13+5)*40,y:2+rh(gi*13+6)*40,z:1,w:10+rh(gi*13+7)*12,d:10+rh(gi*13+8)*12,h:.5,c:PT[gi%3][0],tc:PT[gi%3][1]});
+  }
+  for(gi=0;gi<12;gi++)for(gj=0;gj<12;gj++){
+    gs++;
+    gx=2.5+gi*5.2+(rh(gs*11+1)-.5)*3;
+    gy=2.5+gj*5.2+(rh(gs*11+2)-.5)*3;
+    gtuft(m,gx,gy,1,gs*31+7);
+    if(rh(gs*11+3)<.55)gtuft(m,gx+2.2,gy+1.8,1,gs*31+19); // thêm bụi thứ hai cho cỏ rậm hơn
+  }
   for(r=0;r<6;r++){
     nc=r%2?5:6;
     for(c=0;c<nc;c++){
