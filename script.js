@@ -4416,8 +4416,14 @@ MODELS[77]=function(m){
 
 // Rừng cây: 1 ô, nền đất cỏ phủ kín bởi 6 hàng cây xếp so le, kích thước và độ cao lệch nhau (không có nhà, không lối đi), nền là bãi cỏ um tùm
 MODELS[79]=function(m){
-  var r,c,n=0,nc,cx,cy,sz;
-  cub(m,{x:-8,y:-8,z:-.3,w:80,d:80,h:1.2,c:"#3b6f31",tc:"#4a8a3c"}); // nền đất xanh phủ trọn ô đất, kể cả viền vỉa xám quanh ô (PD=8)
+  var r,c,k,an,rd,n=0,nc,cx,cy,sz,GC=[["#4a9a38","#68bb48"],["#55a642","#78c952"],["#46933a","#62b445"]];
+  // cỏ um tùm: mảng cỏ cao thấp khác nhau (màu gần màu nền, không có chấm tối/sáng lạc tông), cao tới ~3 để che gốc cây
+  function gcl(x,y,sd){
+    var g=GC[Math.floor(rh(sd)*3)],w=1.3+rh(sd+1)*1.3,h=1.4+rh(sd+2)*1.8;
+    cub(m,{x:x-w/2,y:y-w/2,z:1,w:w,d:w,h:h,c:g[0],tc:g[1],sway:1});
+    if(rh(sd+3)<.6)cub(m,{x:x-w*.2+.5,y:y-w*.2-.4,z:1+h,w:w*.55,d:w*.55,h:.7+rh(sd+4),c:g[1],tc:g[1],sway:2});
+  }
+  cub(m,{x:-8,y:-8,z:.3,w:80,d:80,h:.695,c:"#3b6f31",tc:"#4a8a3c"}); // lớp nền ngoài phủ viền vỉa (PD=8): mặt trên .995, chỉ thấp hơn nền trong (1) .005 nên không lộ bậc thang; mép bên nằm trong khối nền của ô bên cạnh nên bị che hẳn
   cub(m,{x:0,y:0,z:0,w:64,d:64,h:1,c:"#3b6f31",tc:"#4a8a3c"});
   for(r=0;r<6;r++){
     nc=r%2?5:6;
@@ -4426,9 +4432,14 @@ MODELS[79]=function(m){
       cx=(r%2?14:9.5)+c*9+(rh(n*7+1)-.5)*3;
       cy=9.5+r*9+(rh(n*7+2)-.5)*3;
       sz=7.5+rh(n*7+3)*3;
+      for(k=0;k<6;k++){ // cỏ mọc quanh gốc cây
+        an=rh(n*19+k*3+1)*6.283;rd=1.2+rh(n*19+k*3+2)*sz*.5;
+        gcl(cx+Math.cos(an)*rd,cy+Math.sin(an)*rd,n*101+k*13);
+      }
       ftree(m,cx-sz/2,cy-sz/2,6+rh(n*7+4)*6,sz,1);
     }
   }
+  for(k=0;k<45;k++)gcl(3+rh(k*7+900)*58,3+rh(k*7+901)*58,k*53+7000); // cỏ lấp khoảng trống giữa các cây
 };
 // Dãy nhà phố xanh: 8 căn liền kề, tầng trệt kính + cột đá, 3 tầng lùi dần phủ cây leo
 MODELS[78]=function(m){
