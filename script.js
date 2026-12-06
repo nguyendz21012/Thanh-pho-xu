@@ -4422,7 +4422,7 @@ MODELS[79]=function(m){
   // bãi cỏ um tùm dưới tán rừng: vài mảng cỏ dày đậm nhạt khác nhau + bụi cỏ rải kín nền (vẽ trước, cây mọc đè lên)
   var gi,gj,gx,gy,gs=0,PT=[["#3f8f2f","#5fb248"],["#4fa23a","#74c24d"],["#2f7a2a","#4fae3f"]];
   for(gi=0;gi<7;gi++){
-    cub(m,{x:2+rh(gi*13+5)*40,y:2+rh(gi*13+6)*40,z:1,w:10+rh(gi*13+7)*12,d:10+rh(gi*13+8)*12,h:.5,c:PT[gi%3][0],tc:PT[gi%3][1]});
+    cub(m,{x:2+rh(gi*13+5)*40,y:2+rh(gi*13+6)*40,z:1+gi*.06,w:10+rh(gi*13+7)*12,d:10+rh(gi*13+8)*12,h:.4,c:PT[gi%3][0],tc:PT[gi%3][1]});
   }
   for(gi=0;gi<12;gi++)for(gj=0;gj<12;gj++){
     gs++;
