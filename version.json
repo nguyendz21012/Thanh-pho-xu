@@ -1,5 +1,5 @@
 {
- "version": "20261206-215400",
+ "version": "20261207-154745",
  "files": [
   {
    "path": "cong-trinh-3D/burj-khalifa.js",
@@ -28,8 +28,8 @@
   },
   {
    "path": "index.html",
-   "sha256": "a4859dfd7f22d2b27b9faa78936dab01be630af4fce452696f27612f597e4493",
-   "size": 16755
+   "sha256": "cc5bfab9db4e0cb9e8edae005dbd974746da64a42baac2d37d347afe0d8683f4",
+   "size": 16702
   },
   {
    "path": "logo-thanh-pho-xu.png",
@@ -43,17 +43,17 @@
   },
   {
    "path": "sandbox.js",
-   "sha256": "1175fb81e5a769ec0f6681d0317f040280531d10093883358d7e2b66c9e0db57",
-   "size": 52116
+   "sha256": "227dc3c39ae0f8b4e50e32849f27358762391940e28f76ca6eb2b5255cdb59ce",
+   "size": 54492
   },
   {
    "path": "script.js",
-   "sha256": "0136561173f4e6dfcf1237dfe8b2b15cd6b56eb052179837834de34f599c69eb",
-   "size": 341841
+   "sha256": "896e498dfdb75e1c2253794dff9ee2f0bb04cbe7efd708e65441c3c0cdd2e759",
+   "size": 348383
   },
   {
    "path": "style.css",
-   "sha256": "54949d9c95457128e94b2055eb95b884c46be3dbaaad5ad30979af1083a2b222",
+   "sha256": "c8f04a67226afbff77bd2b058712390131812d71603fa48eade7e2a300fdc024",
    "size": 33143
   }
  ]

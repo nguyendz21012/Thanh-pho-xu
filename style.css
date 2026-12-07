@@ -382,7 +382,7 @@ body:not(.night) .splash .splash-play{color:#fff;text-shadow:0 2px 4px rgba(0,40
   box-shadow:0 7px 0 #0A4FA0,0 14px 30px rgba(0,0,0,.35),0 0 34px rgba(60,160,255,.55)}
 body:not(.night) .splash .splash-play:active{box-shadow:0 2px 0 #0A4FA0,0 6px 14px rgba(0,0,0,.4)}
 
-.splash .splash-play svg{height:52%;width:auto;aspect-ratio:1;margin-left:0;flex:none;filter:drop-shadow(0 2px 3px rgba(0,40,100,.35))}
+.splash .splash-play svg{height:50%;width:auto;aspect-ratio:1;margin-left:0;flex:none;filter:drop-shadow(0 2px 3px rgba(0,40,100,.35))}
 
 /* ---------- Chữ PLAY thẳng, kiểu chữ game: nét viền dày + khối nổi, bên phải biểu tượng ▶ ---------- */
 .splash .play-txt{font-family:"Arial Rounded MT Bold","Nunito","Segoe UI Black","Arial Black",system-ui,sans-serif;font-size:clamp(32px,5.4vmin,54px);font-weight:900;font-style:normal;letter-spacing:.08em;line-height:1;

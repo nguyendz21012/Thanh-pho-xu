@@ -8,12 +8,12 @@ var B=[
  {e:"🏬",n:"Trung tâm thương mại",p:50000,i:650},
  {e:"🌳",n:"Công viên",p:400,i:7},
  {e:"🏫",n:"Trường học",p:1500,i:27,del:1}, // đã gỡ khỏi cửa hàng (giữ chỗ chỉ số để không đổi dữ liệu lưu game; ô đã xây sẽ được dọn khi tải game)
- {e:"🏘️",n:"Tòa chung cư",p:6000,i:95},
+ {e:"🏘️",n:"Tòa chung cư",p:6000,i:95,span:4},
  {e:"🏥",n:"Bệnh viện",p:25000,i:340},
  {e:"🏞️",n:"Công viên lớn",p:2500,i:45,span:2},
- {e:"🌿",n:"Chung cư xanh cao cấp",p:18000,i:270},
+ {e:"🌿",n:"Chung cư xanh cao cấp",p:18000,i:270,span:4},
  {e:"🏙️",n:"Tòa nhà văn phòng cao cấp",p:400,i:8},
- {e:"🌲",n:"Chung cư xanh cao cấp 2",p:35000,i:480},
+ {e:"🌲",n:"Chung cư xanh cao cấp 2",p:35000,i:480,span:4},
  {e:"🏢",n:"Tòa nhà văn phòng đôi",p:30000,i:420},
  {e:"🗼",n:"Willis Tower",p:90000,i:1100},
  {e:"🏙️",n:"Tòa nhà văn phòng Lotte",p:140000,i:1700},
@@ -56,10 +56,10 @@ var B=[
  // Công viên Trung tâm (chỉ số 44): chiếm khu đất 6 mảnh (2x3 = 12 ô) ở cột đông ngoại ô, cp:1
  {e:"🛶",n:"Công viên Trung tâm (Central Park)",p:2000000,i:33000,span:12,cp:1},
  // Chung cư hiện đại có hồ bơi & cây xanh (chỉ số 45..48): xây được trên mọi mảnh đất thường, thêm cuối để không đổi dữ liệu lưu game
- {e:"🏊",n:"Chung cư Địa Trung Hải",p:12000,i:185},
- {e:"🏨",n:"Chung cư Tháp Kính Xanh",p:28000,i:400},
- {e:"🌤️",n:"Chung cư Song Tháp Sky Pool",p:60000,i:900},
- {e:"🪴",n:"Chung cư Bậc Thang Xanh Resort",p:110000,i:1650},
+ {e:"🏊",n:"Chung cư Địa Trung Hải",p:12000,i:185,span:4},
+ {e:"🏨",n:"Chung cư Tháp Kính Xanh",p:28000,i:400,span:4},
+ {e:"🌤️",n:"Chung cư Song Tháp Sky Pool",p:60000,i:900,span:4},
+ {e:"🪴",n:"Chung cư Bậc Thang Xanh Resort",p:110000,i:1650,span:4},
  // Saigon Marina IFC (chỉ số 49): chiếm 1 ô, tháp tài chính 55 tầng cao ~240 m bên sông Sài Gòn (Ba Son), thêm cuối để không đổi dữ liệu lưu game
  {e:"🏦",n:"Saigon Marina IFC",p:620000,i:10500},
  // Giáo dục (chỉ số 50..54): xây được trên mọi mảnh đất thường, thêm cuối để không đổi dữ liệu lưu game
@@ -101,15 +101,17 @@ var B=[
  // Dãy nhà phố xanh (chỉ số 78): chiếm 2 ô, thêm cuối để không đổi dữ liệu lưu game
  {e:"🌿",n:"Dãy nhà phố xanh",p:60000,i:950,span:2},
  // Rừng cây (chỉ số 79): chiếm 1 ô, cả ô chỉ toàn cây, thêm cuối để không đổi dữ liệu lưu game
- {e:"🌲",n:"Rừng cây",p:1200,i:18}
+ {e:"🌲",n:"Rừng cây",p:1200,i:18},
+ // Hồ cảnh quan (chỉ số 80): công trình mặt nước, chiếm trọn 1 mảnh đất (2 ô, span:2), thêm cuối để không đổi dữ liệu lưu game
+ {e:"🏞️",n:"Hồ cảnh quan",p:6000,i:100,span:2}
 ];
 // ---------- Chỉ số thành phố ----------
 // [số dân, số việc làm] của từng công trình, theo chỉ số trong B
 var PJ={0:[5,0],1:[0,8],2:[0,12],3:[0,150],4:[0,200],5:[0,500],6:[0,5],8:[300,5],9:[0,300],10:[0,15],11:[450,10],12:[0,40],13:[600,15],14:[0,600],15:[0,1200],16:[0,1500],17:[0,900],
  18:[6,2],19:[6,3],20:[8,3],21:[8,4],22:[10,5],23:[12,8],24:[0,3000],25:[6,2],26:[6,3],27:[8,3],28:[8,4],29:[10,6],30:[5,0],31:[5,0],32:[6,1],33:[6,1],34:[8,2],35:[0,60],36:[0,800],
- 37:[6,1],38:[6,1],39:[6,2],40:[8,2],41:[8,2],42:[900,2000],43:[1200,2500],44:[0,200],45:[350,8],46:[500,12],47:[700,18],48:[900,25],49:[0,2200],50:[0,15],51:[0,30],52:[0,40],53:[0,60],54:[0,400],55:[0,40],56:[0,50],57:[0,40],58:[0,80],59:[0,3500],60:[0,1800],61:[0,3200],62:[0,1200],63:[0,60],75:[0,4200],76:[0,60],77:[0,25],78:[160,60],79:[0,3]};
+ 37:[6,1],38:[6,1],39:[6,2],40:[8,2],41:[8,2],42:[900,2000],43:[1200,2500],44:[0,200],45:[350,8],46:[500,12],47:[700,18],48:[900,25],49:[0,2200],50:[0,15],51:[0,30],52:[0,40],53:[0,60],54:[0,400],55:[0,40],56:[0,50],57:[0,40],58:[0,80],59:[0,3500],60:[0,1800],61:[0,3200],62:[0,1200],63:[0,60],75:[0,4200],76:[0,60],77:[0,25],78:[160,60],79:[0,3],80:[0,12]};
 // Công trình có người làm việc cũng thêm dân (số dân = số việc làm), trừ công viên (kể cả công viên giải trí) và khu sân chơi thể thao
-var NOPOP=[6,10,36,44,55,79];
+var NOPOP=[6,10,36,44,55,79,80];
 Object.keys(PJ).forEach(function(j){if(!PJ[j][0]&&NOPOP.indexOf(+j)<0)PJ[j][0]=PJ[j][1]});
 var SEATS={50:60,51:200,52:300,53:400,54:2000};      // chỗ học
 var HEALTH={9:3000,62:10000},SAFE={56:1500,63:2500},WATER={57:4000},POWER={58:5000},WASTE={76:12000},DRAIN={77:3000};  // số dân được bảo vệ, lượng nước / điện cung cấp
@@ -120,7 +122,7 @@ var CATS=[
  {n:"Thương mại",e:"🏬",l:[1,2,5,17]},
  {n:"Văn phòng",e:"🏢",l:[4,12,14,15,16,42,43,49,59,60,61,75]},
  {n:"Công nghiệp",e:"🏭",l:[3]},
- {n:"Công cộng & xanh",e:"🌳",l:[6,79,9,62,10,44]},
+ {n:"Công cộng & xanh",e:"🌳",l:[6,79,80,9,62,10,44]},
   {n:"Giáo dục",e:"🏫",l:[50,51,52,53,54]},
  {n:"Giải trí",e:"🎢",l:[35,36,55]},
  {n:"Biệt thự đảo",e:"🏝️",l:[18,19,20,21,22,23,25,26,27,28,29]},
@@ -162,7 +164,27 @@ function inBig(i){return i!==null&&i>=BIG0&&i<BIG0+8}
 function mergeBig(d){for(var k=BIG0+1;k<BIG0+8;k++){var v=d.slots[k];if(v>0&&B[v-1])d.coins+=B[v-1].p;d.slots[k]=0}if(d.slots[BIG0]<0)d.slots[BIG0]=0}
 var KEY="thanh-pho-xu-v1",S,sel=null,resetArm=false,ready=false;
 function fresh(){return{coins:100,city:"",slots:new Array(NSL).fill(0),ach:{}}}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.slots&&d.slots.length<=NSL){while(d.slots.length<NSL)d.slots.push(0);d.slots=d.slots.map(function(v){if(v&&B[Math.abs(v)-1]&&B[Math.abs(v)-1].del)return 0;return v<0&&B[-v-1]&&!B[-v-1].span?0:v});mergeBig(d);return d}}catch(e){}return fresh()}
+// Chung cư chiếm 4 ô (span:4) = khối 2x2 ô: 1 mảnh đất + mảnh đất ngay phía dưới (cùng cột) trong thành phố chính.
+// Ô đầu của mảnh TRÊN lưu mã (+), 3 ô còn lại lưu số âm. (Không dùng PCOL/PROW vì load() chạy trước khi chúng được tạo.)
+function mcol(p){return p<NB?(p<16?p&3:p<24?4+((p-16)&1):p-24):(p-NB-NI)%NC}
+function mrow(p){return p<NB?(p<16?p>>2:p<24?(p-16)>>1:4):5+(((p-NB-NI)/NC)|0)}
+function pidx(c,r){return r<4?(c<4?r*4+c:16+r*2+(c-4)):r===4?24+c:NB+NI+(r-5)*NC+c}
+function inMainP(p){return p>=0&&(p<NB||(p>=NB+NI&&p<NB+NI+NM))}
+function pBelow(p){return inMainP(p)&&mrow(p)<NR-1?pidx(mcol(p),mrow(p)+1):-1}
+function pAbove(p){return inMainP(p)&&mrow(p)>0?pidx(mcol(p),mrow(p)-1):-1}
+function inMain(i){return i!==null&&inMainP(i>>1)}
+function g4(a){var q=pBelow(a>>1);return[a,a+1,q*2,q*2+1]} // 4 ô của chung cư có ô đầu là a
+function a4(i){var v=-S_get(i),p=i>>1,u;if(v<=0)return -1; // tìm ô đầu của chung cư chứa ô âm i
+  if(SL[2*p]===v)return 2*p;u=pAbove(p);if(u>=0&&SL[2*u]===v)return 2*u;return -1}
+var SL=null;function S_get(i){return SL[i]}
+function free4(top){var q=pBelow(top);if(q<0||!inMainP(top))return false;return !S.slots[2*top]&&!S.slots[2*top+1]&&!S.slots[2*q]&&!S.slots[2*q+1]}
+// dữ liệu lưu cũ: chung cư không hợp lệ (1 ô, hoặc xếp ngang) được dọn đi và hoàn lại đủ tiền
+function fix4(d){var i,v,q;SL=d.slots;
+  for(i=0;i<d.slots.length;i++){v=d.slots[i];
+    if(v>0&&B[v-1]&&B[v-1].span===4){q=pBelow(i>>1);var ok=i%2===0&&q>=0&&d.slots[i+1]===-v&&d.slots[q*2]===-v&&d.slots[q*2+1]===-v;if(!ok){d.coins+=B[v-1].p;d.slots[i]=0}}}
+  for(i=0;i<d.slots.length;i++){v=d.slots[i];
+    if(v<0&&B[-v-1]&&B[-v-1].span===4){var an=a4(i);if(an<0||g4(an).indexOf(i)<0)d.slots[i]=0}}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.slots&&d.slots.length<=NSL){while(d.slots.length<NSL)d.slots.push(0);d.slots=d.slots.map(function(v){if(v&&!B[Math.abs(v)-1])return 0;if(v&&B[Math.abs(v)-1]&&B[Math.abs(v)-1].del)return 0;return v<0&&B[-v-1]&&!B[-v-1].span?0:v});mergeBig(d);fix4(d);return d}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 var $=function(id){return document.getElementById(id)};
@@ -398,6 +420,7 @@ function fits(j){
   if(c.pk){var z=parkZone(sel);if(z<0)return false;for(k=0;k<6;k++)if(S.slots[z+k])return false;return true} // công viên giải trí: đủ 6 ô trống của một khu 3 mảnh
   if(inAP(sel))return false; // khu sân bay chỉ dành cho sân bay
   if(c.isl&&!(sel>=ISL0&&sel<ISL1)&&!(sel>=XL0&&sel<XL1))return false;
+  if(c.span===4){if(!inMain(sel))return false;SL=S.slots;return free4(sel>>1)||free4(pAbove(sel>>1))} // chung cư: đủ 4 ô trống (khối 2x2)
   if(inBig(sel))return !S.slots[BIG0]; // ô đất lớn: chỉ chứa 1 công trình
   if(c.span===2){var m=sel-(sel%2);return !S.slots[m]&&!S.slots[m+1]}
   return !S.slots[sel];
@@ -409,6 +432,7 @@ function place(j){
   else if(c.ap){sel=AP0;for(k=0;k<8;k++)S.slots[AP0+k]=k?-(j+1):j+1}
   else if(c.cp){var z3=cpZone(sel);sel=z3;for(k=0;k<12;k++)S.slots[z3+k]=k?-(j+1):j+1}
   else if(c.pk){var z=parkZone(sel);sel=z;for(k=0;k<6;k++)S.slots[z+k]=k?-(j+1):j+1}
+  else if(c.span===4){var tp=free4(sel>>1)?sel>>1:pAbove(sel>>1),gg=g4(tp*2);sel=gg[0];for(k=0;k<4;k++)S.slots[gg[k]]=k?-(j+1):j+1}
   else if(inBig(sel)){sel=BIG0;S.slots[BIG0]=j+1}
   else if(c.span===2){sel=sel-(sel%2);S.slots[sel]=j+1;S.slots[sel+1]=-(j+1)}
   else S.slots[sel]=j+1;
@@ -1114,6 +1138,7 @@ function buildDecals(){
     else if((v>0&&B[v-1].ap)||(!v&&inAP(sel))){x=plotX(AP0>>1);y=plotY(AP0>>1);w=2*PW;h=2*PH}
     else if(v>0&&B[v-1].cp){var p2=sel>>1;x=plotX(p2);y=plotY(p2);w=2*PW;h=3*PH}
     else if(v>0&&B[v-1].pk){var p0=sel>>1;x=plotX(p0);y=plotY(p0);w=PW;h=3*PH}
+    else if(v>0&&B[v-1].span===4){var p4=sel>>1;x=plotX(p4);y=plotY(p4);w=PW;h=plotY(pBelow(p4))+PH-y}
     else if(v>0&&B[v-1].span===2){var p=sel>>1;x=plotX(p);y=plotY(p);w=PW;h=PH}
     else{x=slotX(sel);y=slotY(sel);w=h=SZ}
     fl(b,x,y,PZ+1.6,w,3,se);fl(b,x,y+h-3,PZ+1.6,w,3,se);fl(b,x,y+3,PZ+1.6,3,h-6,se);fl(b,x+w-3,y+3,PZ+1.6,3,h-6,se);
@@ -1145,6 +1170,8 @@ function setT(ox,oy,oz,sx,sy,sz,rc,rs,a){gl.uniform3f(UL.uOff,ox,oy,oz);gl.unifo
 function drawM(m){if(m.n){gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)}}
 // gốc [x,y,z] và tỉ lệ của công trình ở ô i; trên ô đất lớn công trình được phóng to gấp đôi và canh giữa
 function bpos(i){
+  var b4=B[cur[i]-1];
+  if(b4&&b4.span===4){var q0=i>>1,q1=pBelow(q0),qx=plotX(q0)+PW/2,qy=(plotY(q0)+plotY(q1)+PH)/2;return[qx-SZ,qy-SZ,PZ+2*BZ,2]} // chung cư: 4 ô, gấp đôi mỗi chiều (diện tích gấp 4)
   if(i!==BIG0||B[cur[i]-1].ap)return[slotX(i),slotY(i),PZ+BZ,1];
   var w=B[cur[i]-1].span===2?2*SZ+GP:SZ;
   return[plotX(PBIG)+PW-w,plotY(PBIG)+PH-SZ,PZ+2*BZ,2];
@@ -1381,7 +1408,7 @@ function pickAt(px,py){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.BLEND);
   return r[3]?r[0]+r[1]*256-1:-1;
 }
-function choose(i){if(inBig(i))i=BIG0;while(i>0&&S.slots[i]<0)i--;sel=sel===i?null:i;say("");render()} // bấm lại ô đang chọn thì bỏ chọn (ô xanh biến mất)
+function choose(i){if(inBig(i))i=BIG0;if(S.slots[i]<0&&B[-S.slots[i]-1].span===4){SL=S.slots;var an=a4(i);if(an>=0)i=an}else while(i>0&&S.slots[i]<0)i--;sel=sel===i?null:i;say("");render()} // bấm lại ô đang chọn thì bỏ chọn (ô xanh biến mất)
 // Cây chi tiết dùng chung: gốc loe, thân thon có cành, tán nhiều khối lệch nhau + mũ tán; màu xanh đậm/nhạt ngẫu nhiên theo vị trí
 var TGR=[["#1f5e33","#368f4a"],["#25693a","#3f9e55"],["#2c7a39","#4fae5c"],["#37893f","#5cbc66"],["#438f4a","#6ac772"],["#5f9f33","#8fcb4f"],["#6bb03c","#a3d95e"],["#76ba44","#b2e26c"]];
 function ftree(m,x,y,t,s,z,sd,cp){ // (x,y): góc tán; t: chiều cao thân; s: bề rộng tán; z: độ cao chân cây; cp: cặp màu [thân tán, mặt trên] ép sẵn (tuỳ chọn)
@@ -4442,6 +4469,53 @@ MODELS[79]=function(m){
   var gi,gj,gk=0; // cỏ phủ kín cả ô đất (kể cả viền ngoài -5..69): lưới 16x16 lệch ngẫu nhiên, mảng rộng nên chồng lên nhau thành thảm cỏ
   for(gi=0;gi<16;gi++)for(gj=0;gj<16;gj++){gk++;gcl(-4.5+gi*4.7+(rh(gk*5+1)-.5)*3,-4.5+gj*4.7+(rh(gk*5+2)-.5)*3,gk*61+7000)}
 };
+// 80 · Hồ cảnh quan (chiếm 2 ô, mô hình rộng 134 x 64): hồ nước lớn viền đá, cầu gỗ cong, chòi nghỉ giữa hồ, bến thuyền + thuyền, sen, lau sậy, đường dạo và cây xanh quanh bờ
+MODELS[80]=function(m){
+  var i,k,ZG=.3,WZ=ZG+.5,RIM="#c9bea2",RT="#dcd2b6",WA="#3fb0e6",WT="#8fdcff";
+  function slab(x,y,w,d,z,h,c,tc){cub(m,{x:x,y:y,z:z,w:w,d:d,h:h,c:c,tc:tc||c})}
+  function rr(x,y,w,d,z,h,r,c,tc){slab(x+r,y,w-2*r,d,z,h,c,tc);slab(x,y+r,w,d-2*r,z,h,c,tc);slab(x+r*.35,y+r*.35,w-r*.7,d-r*.7,z,h,c,tc)}
+  function lily(x,y,s){slab(x,y,s,s*.85,WZ+.55,.12,"#3f9a4a","#5cc06a");if(s>3)slab(x+s*.35,y+s*.3,s*.3,s*.3,WZ+.67,.35,"#f4a6c0","#fbd0df")}
+  function reed(x,y,sd){for(var q=0;q<3;q++)cub(m,{x:x+q*1.6,y:y+(q%2)*1.4,z:ZG,w:.9,d:.9,h:4+rh(sd+q)*4,c:"#4f7a3a",tc:"#7a8f3a",sway:2})}
+  function boat(x,y,c){
+    slab(x,y,9,3.6,WZ+.5,1.2,c,"#f2f2f2");slab(x+1.5,y+.6,6,2.4,WZ+1.7,.5,"#8a5a33","#a8733f");
+    slab(x+4.2,y+1.4,.5,.5,WZ+1.7,7,"#dcdcdc");slab(x+.5,y+1.5,3.7,.3,WZ+2.8,5,"#ffffff");
+  }
+  // nền cỏ + lối đi sỏi quanh hồ
+  slab(-6,-6,146,76,-1,1.3,"#78c95e","#86d36a");
+  slab(0,0,134,64,ZG,.15,"#e6dcc3","#f1e9d4");
+  // hồ chính: viền đá thấp, mặt nước nâng cao hơn viền
+  rr(5,5,124,54,ZG,.5,14,RIM,RT);
+  rr(8,8,118,48,ZG,.75,12,WA,WT);
+  // vài mảng nước sáng (gợn sóng)
+  [[24,16,12],[58,40,16],[92,18,12],[104,42,10],[40,26,8]].forEach(function(r){slab(r[0],r[1],r[2],1.1,WZ+.5,.06,"#bfeaff","#e2f6ff")});
+  // đảo nhỏ giữa hồ + chòi nghỉ
+  rr(52,22,30,20,ZG,1.2,6,"#6fbf5a","#86d36a");
+  slab(57,26,20,12,ZG+1.2,.4,"#e8dfc8","#f3ecd8");
+  [[58,27],[74.4,27],[58,35.4],[74.4,35.4]].forEach(function(p){slab(p[0],p[1],1.4,1.4,ZG+1.6,7,"#fff6e0","#ffffff")});
+  slab(55.5,24.5,25,15,ZG+8.6,1.4,"#c0503a","#d8705a");
+  slab(59.5,28,17,8,ZG+10,1.4,"#c0503a","#d8705a");
+  slab(64,30.5,8,3,ZG+11.4,1.6,"#d4af37","#f0cf63");
+  tree(m,53,24,3,6,ZG+1.2);tree(m,76,36,3,6,ZG+1.2);
+  // cầu gỗ vòm nối bờ bắc với đảo (3 nhịp nhô cao ở giữa)
+  for(i=0;i<6;i++){var zz=ZG+.9+Math.sin((i+.5)/6*Math.PI)*2.6;slab(64,8+i*2.4,5,2.5,zz,.8,"#a8733f","#c18b52")}
+  slab(63.4,8,.8,14,ZG+1.5,1.6,"#8a5a33");slab(68.8,8,.8,14,ZG+1.5,1.6,"#8a5a33");
+  // bến thuyền gỗ ở bờ nam + 3 thuyền
+  slab(18,52,22,5,WZ+.2,1,"#a8733f","#c18b52");
+  for(i=0;i<5;i++){slab(19+i*4.5,56.6,1.3,1.3,ZG,3,"#5a3a1f");slab(19+i*4.5,51.4,1.3,1.3,ZG,3,"#5a3a1f")}
+  boat(14,44,"#e0443e");boat(88,34,"#2b8fe0");boat(100,20,"#f4c542");
+  // sen
+  [[22,24,5],[28,30,4],[16,34,4],[100,44,5],[108,36,4],[94,48,4],[44,44,4],[38,18,3.4],[112,22,4]].forEach(function(l){lily(l[0],l[1],l[2])});
+  // lau sậy + đá cảnh quanh bờ
+  for(i=0;i<10;i++){reed(12+i*12,3.5,i*7+1);reed(14+i*12,59,i*7+40)}
+  [[4,18],[4,38],[126,26],[126,42],[110,6],[24,58]].forEach(function(p,q){slab(p[0],p[1],3.4,2.6,ZG,2+q%2,"#9a968b","#b3afa3")});
+  // ghế đá + đèn đường
+  [[44,60],[84,60],[8,30],[124,30]].forEach(function(p){slab(p[0],p[1],5,1.6,ZG,1.4,"#b07a48","#c89560")});
+  [[2,2],[130,2],[2,60],[130,60]].forEach(function(p){slab(p[0],p[1],1,1,ZG,8,"#3a3f47");slab(p[0]-.6,p[1]-.6,2.2,2.2,ZG+8,1.4,"#ffe28a","#fff2bd")});
+  // cây xanh bao quanh
+  for(k=0;k<6;k++){tree(m,6+k*22,-4,6,9,ZG);tree(m,14+k*22,61,6,9,ZG)}
+  tree(m,-4,22,6,9,ZG);tree(m,-4,42,6,9,ZG);tree(m,134,22,6,9,ZG);tree(m,134,42,6,9,ZG);
+  palm(m,-2,4);palm(m,136,58);
+};
 // Dãy nhà phố xanh: 8 căn liền kề, tầng trệt kính + cột đá, 3 tầng lùi dần phủ cây leo
 MODELS[78]=function(m){
   var i,k,j,GL={g:"#7fb6c9",f:"#e9ecee",fx:.6,pw:8,gh:7,ph:9},U=16.25,X0=2,W=130,Y0=3;
@@ -4833,7 +4907,7 @@ function buildShop(){
     it.onclick=function(){
       var lk=lockOf(j);
       if(lk){say("🔒 "+c.n+" cần hoàn thành thành tựu “"+lk.n+"”.");openAch(lk.id);return}
-      if(!fits(j)){say(c.cp?"Công viên Trung tâm cần cả khu đất 6 mảnh (12 ô trống) ở cột đông ngoại ô, cạnh khu sân bay. Hãy chọn một ô trống trong khu đó.":c.pk?"Công viên giải trí cần cả khu đất 3 mảnh xếp dọc (6 ô trống) ở ngoại ô phía đông, qua cầu dài nhất của khu đảo. Hãy chọn một ô trống trong khu đó.":c.ap?(!inAP(sel)&&!inBig(sel)?"Sân bay chỉ xây được trên khu đất 8 ô (khu sân bay ở rìa đông, hoặc ô đất lớn 8 ô ở góc đông bắc ngoại ô).":inBig(sel)?"Ô đất lớn này đã có công trình.":"Sân bay cần đủ 8 ô trống trong khu sân bay."):inAP(sel)?"Khu đất 8 ô này dành riêng cho sân bay.":c.isl&&sel!==null&&!S.slots[sel]&&!(sel>=ISL0&&sel<ISL1)&&!(sel>=XL0&&sel<XL1)?"Biệt thự sang trọng chỉ xây được trên khu đảo ở phía đông bản đồ.":c.span===2?"Công trình này cần cả 2 ô trống trong cùng một mảnh đất.":"Hãy chọn một ô trống trước.");return}
+      if(!fits(j)){say(c.cp?"Công viên Trung tâm cần cả khu đất 6 mảnh (12 ô trống) ở cột đông ngoại ô, cạnh khu sân bay. Hãy chọn một ô trống trong khu đó.":c.pk?"Công viên giải trí cần cả khu đất 3 mảnh xếp dọc (6 ô trống) ở ngoại ô phía đông, qua cầu dài nhất của khu đảo. Hãy chọn một ô trống trong khu đó.":c.ap?(!inAP(sel)&&!inBig(sel)?"Sân bay chỉ xây được trên khu đất 8 ô (khu sân bay ở rìa đông, hoặc ô đất lớn 8 ô ở góc đông bắc ngoại ô).":inBig(sel)?"Ô đất lớn này đã có công trình.":"Sân bay cần đủ 8 ô trống trong khu sân bay."):inAP(sel)?"Khu đất 8 ô này dành riêng cho sân bay.":c.isl&&sel!==null&&!S.slots[sel]&&!(sel>=ISL0&&sel<ISL1)&&!(sel>=XL0&&sel<XL1)?"Biệt thự sang trọng chỉ xây được trên khu đảo ở phía đông bản đồ.":c.span===4?"Chung cư cần khối 4 ô trống (2x2: một mảnh đất và mảnh ngay phía dưới) trong thành phố chính. Hãy chọn một ô trống ở khu đó.":c.span===2?"Công trình này cần cả 2 ô trống trong cùng một mảnh đất.":"Hãy chọn một ô trống trước.");return}
       var cost=price(j); // chốt giá trước khi đặt, vì đặt xong thu nhập sẽ tăng
       if(S.coins<cost){say("Chưa đủ xu.");return}
       place(j);
@@ -4866,7 +4940,7 @@ function render(){
 }
 $("sell").onclick=function(){
   if(sel===null||!S.slots[sel])return;
-  var c=B[S.slots[sel]-1];S.coins+=c.p/2;S.slots[sel]=0;for(var q=1;q<(c.span||1);q++)S.slots[sel+q]=0;say("Đã bán "+c.n+".");save();render();
+  var c=B[S.slots[sel]-1];S.coins+=c.p/2;if(c.span===4)g4(sel).forEach(function(k){S.slots[k]=0});S.slots[sel]=0;for(var q=1;q<(c.span===4?1:(c.span||1));q++)S.slots[sel+q]=0;say("Đã bán "+c.n+".");save();render();
 };
 $("reset").onclick=function(){
   if(!resetArm){resetArm=true;$("reset").textContent="Nhấn lần nữa để xác nhận";setTimeout(function(){resetArm=false;$("reset").textContent="Chơi lại"},3000);return}
