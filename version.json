@@ -1,5 +1,5 @@
 {
- "version": "20261207-154745",
+ "version": "20261207-195745",
  "files": [
   {
    "path": "cong-trinh-3D/burj-khalifa.js",
@@ -43,13 +43,13 @@
   },
   {
    "path": "sandbox.js",
-   "sha256": "227dc3c39ae0f8b4e50e32849f27358762391940e28f76ca6eb2b5255cdb59ce",
-   "size": 54492
+   "sha256": "8042d5952553920f859c325d670ada3fc1dab5e9e2ab4d38373660b9adc43805",
+   "size": 52736
   },
   {
    "path": "script.js",
-   "sha256": "896e498dfdb75e1c2253794dff9ee2f0bb04cbe7efd708e65441c3c0cdd2e759",
-   "size": 348383
+   "sha256": "0d7b13c86c30964ba7094e962567fdb526640812dd3a80df721d0966311866a2",
+   "size": 348475
   },
   {
    "path": "style.css",

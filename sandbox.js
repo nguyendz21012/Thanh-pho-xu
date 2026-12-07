@@ -135,10 +135,20 @@ if(TPX_VO_HAN_TIEN)S.coins=1e15;
     var s=size(v-1,frot(a));
     if(k%N-a%N>=s[0]||(k/N|0)-(a/N|0)>=s[1]){S.own[k]=0;S.slots[k]=0}
   }
+})();
+(function(){ // chung cư / tòa văn phòng nay chiếm 2×2 ô: bản lưu cũ chỉ có 1 ô → mở rộng nếu đủ đất trống, không thì gỡ bỏ
+  for(var a=0;a<TOTAL;a++){
+    var v=S.slots[a];if(v<=0||S.own[a]!==a+1||!B[v-1]||B[v-1].span!==4)continue;
+    var cs=[a+1,a+N,a+N+1],ok=a%N<N-1&&(a/N|0)<N-1;
+    if(ok)cs.forEach(function(k){if(S.g[k]!==LAND||S.slots[k]||S.own[k])ok=false});
+    if(S.own[a+1]===a+1||S.slots[a+1]===-v)continue;
+    if(!ok){S.own[a]=0;S.slots[a]=0;continue}
+    cs.forEach(function(k){S.slots[k]=-v;S.own[k]=a+1});
+  }
 })(); // đổi KEY trước hết: mọi lệnh save() từ đây ghi vào bản lưu sandbox
 
 // kích thước chiếm chỗ [rộng, cao] tính theo ô, và độ lệch để mô hình nằm giữa khu đất
-function size(j,r){var c=B[j],s=c.ap?[5,2]:c.cp?[4,3]:c.pk?[2,4]:c.span===2?[2,1]:[1,1];return r&1?[s[1],s[0]]:s} // r: số lần xoay 90° (lẻ thì đảo rộng/cao)
+function size(j,r){var c=B[j],s=c.ap?[5,2]:c.cp?[4,3]:c.pk?[2,4]:c.span===4?[2,2]:c.span===2?[2,1]:[1,1];return r&1?[s[1],s[0]]:s} // r: số lần xoay 90° (lẻ thì đảo rộng/cao)
 // Xoay "cưỡng bức": khi không đủ chỗ, mô hình vẫn xoay nhưng khu đất chiếm giữ nguyên hướng cũ. S.rot[ô gốc] = hướng mô hình (số lần 90°),
 // S.ov[ô gốc] = hướng khu đất thực chiếm (chỉ có khi hai hướng lệch nhau). Hai công trình có hình chữ nhật phủ chồng lên nhau thì hiện đỏ.
 function frot(a){var o=S.ov?S.ov[a]:undefined;return(o===undefined?S.rot[a]:o)||0}
@@ -171,9 +181,9 @@ function coverCells(skip){ // các ô bị mô hình xoay cưỡng bức phủ l
   });
   return cv;
 }
-function shift(j){var c=B[j];return c.ap?[11,8]:c.cp?[18,7]:c.pk?[-1,23]:[0,0]}
+function shift(j){var c=B[j];return c.ap?[11,8]:c.cp?[18,7]:c.pk?[-1,23]:c.span===4?[3,3]:[0,0]}
 // sân bay (mô hình 300×160) và Công viên Trung tâm (300×240) vốn thiết kế cho khu lớn hơn: thu nhỏ đều để nằm gọn trong khu đất (sân bay 5×2, công viên 4×3)
-function mscale(j){var c=B[j];return c.ap?.78:c.cp?.82:1}
+function mscale(j){var c=B[j];return c.ap?.78:c.cp?.82:c.span===4?2:1}
 function cellX(i){return MG+(i%N)*C}
 function cellY(i){return MG+(i/N|0)*C}
 function buildable(i){return NATURAL[i]||S.ext.indexOf(i)>=0}

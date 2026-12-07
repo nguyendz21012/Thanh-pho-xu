@@ -4,7 +4,7 @@ var B=[
  {e:"🏪",n:"Cửa hàng",p:200,i:4},
  {e:"🍜",n:"Quán ăn",p:800,i:15},
  {e:"🏭",n:"Nhà máy",p:3000,i:50},
- {e:"🏢",n:"Tòa văn phòng",p:12000,i:180},
+ {e:"🏢",n:"Tòa văn phòng",p:12000,i:180,span:4},
  {e:"🏬",n:"Trung tâm thương mại",p:50000,i:650},
  {e:"🌳",n:"Công viên",p:400,i:7},
  {e:"🏫",n:"Trường học",p:1500,i:27,del:1}, // đã gỡ khỏi cửa hàng (giữ chỗ chỉ số để không đổi dữ liệu lưu game; ô đã xây sẽ được dọn khi tải game)
@@ -12,11 +12,11 @@ var B=[
  {e:"🏥",n:"Bệnh viện",p:25000,i:340},
  {e:"🏞️",n:"Công viên lớn",p:2500,i:45,span:2},
  {e:"🌿",n:"Chung cư xanh cao cấp",p:18000,i:270,span:4},
- {e:"🏙️",n:"Tòa nhà văn phòng cao cấp",p:400,i:8},
+ {e:"🏙️",n:"Tòa nhà văn phòng cao cấp",p:400,i:8,span:4},
  {e:"🌲",n:"Chung cư xanh cao cấp 2",p:35000,i:480,span:4},
- {e:"🏢",n:"Tòa nhà văn phòng đôi",p:30000,i:420},
- {e:"🗼",n:"Willis Tower",p:90000,i:1100},
- {e:"🏙️",n:"Tòa nhà văn phòng Lotte",p:140000,i:1700},
+ {e:"🏢",n:"Tòa nhà văn phòng đôi",p:30000,i:420,span:4},
+ {e:"🗼",n:"Willis Tower",p:90000,i:1100,span:4},
+ {e:"🏙️",n:"Tòa nhà văn phòng Lotte",p:140000,i:1700,span:4},
  {e:"🛍️",n:"Trung tâm thương mại lớn",p:110000,i:1500,span:2},
  // Biệt thự sang trọng theo cấp bậc (chỉ xây được trên khu đảo, isl:1)
  {e:"🥉",n:"Biệt thự Đồng · Bậc I",p:20000,i:300,isl:1},
@@ -50,9 +50,9 @@ var B=[
  {e:"🌆",n:"Biệt thự Penthouse Xếp Tầng",p:130000,i:2050},
  {e:"🔆",n:"Biệt thự Hiện Đại Năng Lượng Mặt Trời",p:170000,i:2700},
  // Tổ hợp Landmark 72 (chỉ số 42): chiếm 1 ô
- {e:"🌃",n:"Landmark 72",p:420000,i:6800},
+ {e:"🌃",n:"Landmark 72",p:420000,i:6800,span:4},
  // Landmark 81 (chỉ số 43): chiếm 1 ô, tòa nhà cao nhất Việt Nam
- {e:"🌇",n:"Landmark 81",p:850000,i:14500},
+ {e:"🌇",n:"Landmark 81",p:850000,i:14500,span:4},
  // Công viên Trung tâm (chỉ số 44): chiếm khu đất 6 mảnh (2x3 = 12 ô) ở cột đông ngoại ô, cp:1
  {e:"🛶",n:"Công viên Trung tâm (Central Park)",p:2000000,i:33000,span:12,cp:1},
  // Chung cư hiện đại có hồ bơi & cây xanh (chỉ số 45..48): xây được trên mọi mảnh đất thường, thêm cuối để không đổi dữ liệu lưu game
@@ -61,7 +61,7 @@ var B=[
  {e:"🌤️",n:"Chung cư Song Tháp Sky Pool",p:60000,i:900,span:4},
  {e:"🪴",n:"Chung cư Bậc Thang Xanh Resort",p:110000,i:1650,span:4},
  // Saigon Marina IFC (chỉ số 49): chiếm 1 ô, tháp tài chính 55 tầng cao ~240 m bên sông Sài Gòn (Ba Son), thêm cuối để không đổi dữ liệu lưu game
- {e:"🏦",n:"Saigon Marina IFC",p:620000,i:10500},
+ {e:"🏦",n:"Saigon Marina IFC",p:620000,i:10500,span:4},
  // Giáo dục (chỉ số 50..54): xây được trên mọi mảnh đất thường, thêm cuối để không đổi dữ liệu lưu game
  {e:"🧸",n:"Trường mầm non",p:1200,i:20},
  {e:"🎒",n:"Trường tiểu học (cấp 1)",p:3500,i:60},
@@ -76,11 +76,11 @@ var B=[
  {e:"🚰",n:"Nhà máy nước",p:8000,i:0},
  {e:"⚡",n:"Nhà máy điện",p:10000,i:0},
  // One World Trade Center (chỉ số 59): chiếm 1 ô, tòa nhà cao nhất Tây bán cầu (541 m, New York), thêm cuối để không đổi dữ liệu lưu game
- {e:"🗽",n:"One World Trade Center",p:1500000,i:24000},
+ {e:"🗽",n:"One World Trade Center",p:1500000,i:24000,span:4},
  // Union Square Tower (chỉ số 60): chiếm 1 ô, tháp kính 107 khối kiểu Minecraft, thêm cuối để không đổi dữ liệu lưu game
- {e:"🔷",n:"Union Square Tower",p:450000,i:7600},
+ {e:"🔷",n:"Union Square Tower",p:450000,i:7600,span:4},
  // Trung tâm Tài chính Thế giới Thượng Hải (chỉ số 61): chiếm 1 ô, tháp 492 m có lỗ hình thang trên đỉnh, thêm cuối để không đổi dữ liệu lưu game
- {e:"🐉",n:"Trung tâm Tài chính Thế giới Thượng Hải",p:1300000,i:20500},
+ {e:"🐉",n:"Trung tâm Tài chính Thế giới Thượng Hải",p:1300000,i:20500,span:4},
  // Bệnh viện đa khoa lớn (chỉ số 62): chiếm 2 ô (1 mảnh đất, span:2), thêm cuối để không đổi dữ liệu lưu game
  {e:"🏥",n:"Bệnh viện đa khoa lớn",p:180000,i:2800,span:2},
  // Trạm cứu hỏa (chỉ số 63): hạ tầng, chiếm 1 ô, tăng an ninh / phòng cháy, không sinh xu
@@ -93,7 +93,7 @@ var B=[
  {e:"🌉",n:"Cầu dây văng",p:1200000,i:0,br:21},{e:"🌉",n:"Cầu dây văng",p:1200000,i:0,br:22},{e:"🌉",n:"Cầu dây văng",p:1200000,i:0,br:23},
  {e:"🌉",n:"Cầu dây văng",p:1200000,i:0,br:24},
  // Burj Khalifa (chỉ số 75): chiếm 1 ô, tòa nhà cao nhất thế giới (828 m, Dubai), mở khóa bằng thành tựu xây 20 cao ốc, thêm cuối để không đổi dữ liệu lưu game
- {e:"🏜️",n:"Burj Khalifa",p:2000000,i:32000},
+ {e:"🏜️",n:"Burj Khalifa",p:2000000,i:32000,span:4},
  // Nhà máy xử lý rác thải (chỉ số 76): hạ tầng, chiếm 1 ô, xử lý rác của dân; để rác tồn đọng lâu sẽ ô nhiễm, giảm Vui vẻ và Sức khỏe. Thêm cuối để không đổi dữ liệu lưu game
  {e:"♻️",n:"Nhà máy xử lý rác thải",p:9000,i:0},
  // Kênh thoát nước (chỉ số 77): hạ tầng, chiếm 1 ô, thoát nước mưa cho dân; thiếu kênh quá 1 ngày game thì thành phố ngập (giảm Vui vẻ, Việc làm, Giáo dục). Thêm cuối để không đổi dữ liệu lưu game
@@ -4907,7 +4907,7 @@ function buildShop(){
     it.onclick=function(){
       var lk=lockOf(j);
       if(lk){say("🔒 "+c.n+" cần hoàn thành thành tựu “"+lk.n+"”.");openAch(lk.id);return}
-      if(!fits(j)){say(c.cp?"Công viên Trung tâm cần cả khu đất 6 mảnh (12 ô trống) ở cột đông ngoại ô, cạnh khu sân bay. Hãy chọn một ô trống trong khu đó.":c.pk?"Công viên giải trí cần cả khu đất 3 mảnh xếp dọc (6 ô trống) ở ngoại ô phía đông, qua cầu dài nhất của khu đảo. Hãy chọn một ô trống trong khu đó.":c.ap?(!inAP(sel)&&!inBig(sel)?"Sân bay chỉ xây được trên khu đất 8 ô (khu sân bay ở rìa đông, hoặc ô đất lớn 8 ô ở góc đông bắc ngoại ô).":inBig(sel)?"Ô đất lớn này đã có công trình.":"Sân bay cần đủ 8 ô trống trong khu sân bay."):inAP(sel)?"Khu đất 8 ô này dành riêng cho sân bay.":c.isl&&sel!==null&&!S.slots[sel]&&!(sel>=ISL0&&sel<ISL1)&&!(sel>=XL0&&sel<XL1)?"Biệt thự sang trọng chỉ xây được trên khu đảo ở phía đông bản đồ.":c.span===4?"Chung cư cần khối 4 ô trống (2x2: một mảnh đất và mảnh ngay phía dưới) trong thành phố chính. Hãy chọn một ô trống ở khu đó.":c.span===2?"Công trình này cần cả 2 ô trống trong cùng một mảnh đất.":"Hãy chọn một ô trống trước.");return}
+      if(!fits(j)){say(c.cp?"Công viên Trung tâm cần cả khu đất 6 mảnh (12 ô trống) ở cột đông ngoại ô, cạnh khu sân bay. Hãy chọn một ô trống trong khu đó.":c.pk?"Công viên giải trí cần cả khu đất 3 mảnh xếp dọc (6 ô trống) ở ngoại ô phía đông, qua cầu dài nhất của khu đảo. Hãy chọn một ô trống trong khu đó.":c.ap?(!inAP(sel)&&!inBig(sel)?"Sân bay chỉ xây được trên khu đất 8 ô (khu sân bay ở rìa đông, hoặc ô đất lớn 8 ô ở góc đông bắc ngoại ô).":inBig(sel)?"Ô đất lớn này đã có công trình.":"Sân bay cần đủ 8 ô trống trong khu sân bay."):inAP(sel)?"Khu đất 8 ô này dành riêng cho sân bay.":c.isl&&sel!==null&&!S.slots[sel]&&!(sel>=ISL0&&sel<ISL1)&&!(sel>=XL0&&sel<XL1)?"Biệt thự sang trọng chỉ xây được trên khu đảo ở phía đông bản đồ.":c.span===4?"Công trình này cần khối 4 ô trống (2x2: một mảnh đất và mảnh ngay phía dưới) trong thành phố chính. Hãy chọn một ô trống ở khu đó.":c.span===2?"Công trình này cần cả 2 ô trống trong cùng một mảnh đất.":"Hãy chọn một ô trống trước.");return}
       var cost=price(j); // chốt giá trước khi đặt, vì đặt xong thu nhập sẽ tăng
       if(S.coins<cost){say("Chưa đủ xu.");return}
       place(j);
